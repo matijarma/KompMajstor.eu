@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "apps": [
+    {
+      "id": "lozinke",
+      "code": "PASS",
+      "name": "Generator lozinki",
+      "tagline": "Lokalno generiranje jakih lozinki — bez slanja na server.",
+      "description": "Brzi web generator jakih lozinki za timove i poduzetnike. Sve se generira lokalno u pregledniku. Bez kolačića, bez pohrane.",
+      "appUrl": "https://lozinke.kompmajstor.eu/",
+      "subpageUrl": "/usluge/generator-lozinki/",
+      "tags": ["PWA", "bez interneta", "bez registracije"],
+      "status": "live",
+      "labels": {
+        "open": "Otvori aplikaciju",
+        "fallback": "Pokreni generator"
+      }
+    },
+    {
+      "id": "refuel-journal",
+      "code": "FUEL",
+      "name": "Dnevnik potrošnje",
+      "tagline": "Praćenje goriva i kilometraže za obrte i terenske timove.",
+      "description": "Evidencija točenja goriva i kilometraže po vozilu. Brzi unos na mobitelu, čisti pregled troška, bez suvišne administracije.",
+      "appUrl": "https://dnevnikpotrosnje.kompmajstor.eu/",
+      "subpageUrl": "/usluge/dnevnik-potrosnje/",
+      "tags": ["PWA", "operativa", "za mobitel"],
+      "status": "live",
+      "labels": {
+        "open": "Otvori aplikaciju",
+        "fallback": "Pokreni dnevnik"
+      }
+    }
+  ]
+}

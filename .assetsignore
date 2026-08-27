@@ -1,0 +1,98 @@
+# Files that must NOT be uploaded as public static assets.
+# Used by Cloudflare Workers Static Assets when `directory = "."`.
+# Syntax: gitignore-style patterns.
+
+# Git metadata (also wiped by the [build] step in wrangler.toml as a safety net).
+.git
+.git/
+.git/**
+**/.git
+**/.git/**
+.gitignore
+.gitattributes
+
+# Worker source (bundled into the Worker, must not be served as static).
+src
+src/
+src/**
+
+# Pages-style functions (imported by the Worker, must not be served as static).
+functions
+functions/
+functions/**
+
+# Build / package config
+wrangler.toml
+package.json
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+node_modules
+node_modules/
+node_modules/**
+tsconfig.json
+tsconfig.worker.json
+
+# Internal product/brand documentation, not a public page.
+README.md
+SECURITY.md
+COPYRIGHT.md
+docs
+docs/
+docs/**
+PRODUCT.md
+portal/PRODUCT.md
+portal/DESIGN.md
+portal/README.md
+portal/public
+portal/public/
+portal/public/**
+portal/src
+portal/src/
+portal/src/**
+portal/scripts
+portal/scripts/
+portal/scripts/**
+portal/tests
+portal/tests/
+portal/tests/**
+portal/migrations
+portal/migrations/
+portal/migrations/**
+portal/seed.sql
+portal/tsconfig.json
+scripts
+scripts/
+scripts/**
+
+# Repository documentation and test output.
+.portal-test
+.portal-test/
+.portal-test/**
+test-results
+test-results/
+test-results/**
+playwright-report
+playwright-report/
+playwright-report/**
+
+# Wrangler local state
+.wrangler
+.wrangler/
+.wrangler/**
+.dev.vars
+.dev.vars.*
+
+# Editor / OS / logs
+.DS_Store
+.vscode
+.vscode/
+.vscode/**
+.idea
+.idea/
+.idea/**
+Thumbs.db
+*.log
+
+# This file itself.
+.assetsignore

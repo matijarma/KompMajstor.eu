@@ -1,0 +1,17 @@
+{
+  "name": "Moj KompMajstor",
+  "short_name": "Moj KM",
+  "description": "Privatni operativni pregled za klijente KompMajstora.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4efe3",
+  "theme_color": "#04395e",
+  "icons": [
+    {
+      "src": "/assets/img/logo-icon.png",
+      "sizes": "270x270",
+      "type": "image/png"
+    }
+  ]
+}

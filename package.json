@@ -1,0 +1,43 @@
+{
+  "name": "kompmajstor-eu-public-showcase",
+  "version": "1.0.0",
+  "description": "Developer-facing source showcase for KompMajstor.eu and the Moj KompMajstor client operations portal.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "npm run build:portal",
+    "build:portal": "vite build --config portal/vite.config.ts",
+    "check": "npm run build:portal && tsc -p portal/tsconfig.json --noEmit && tsc -p tsconfig.worker.json --noEmit && tsx --test portal/tests/*.test.ts && npm run test:static",
+    "db:local:migrate": "wrangler d1 migrations apply PORTAL_DB --local --persist-to ../.wrangler-kompmajstor-public",
+    "db:local:seed": "wrangler d1 execute PORTAL_DB --local --persist-to ../.wrangler-kompmajstor-public --file portal/seed.sql",
+    "dev": "npm run build:portal && wrangler dev --local --persist-to ../.wrangler-kompmajstor-public",
+    "dev:portal": "npm run build:portal && wrangler dev --local --persist-to ../.wrangler-kompmajstor-public --host moj.localhost --var PORTAL_DEMO_MODE:1",
+    "dev:status": "npm run build:portal && wrangler dev --local --persist-to ../.wrangler-kompmajstor-public --host status.localhost --var PORTAL_DEMO_MODE:1",
+    "test:browser": "node portal/tests/browser.mjs",
+    "test:integration": "node portal/tests/integration.mjs",
+    "test:marketing": "node scripts/check-marketing-browser.mjs",
+    "test:status": "node portal/tests/status-browser.mjs",
+    "test:static": "node scripts/check-static-assets.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260812.1",
+    "@preact/preset-vite": "^2.10.6",
+    "playwright": "^1.55.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vite": "^8.2.2",
+    "wrangler": "^4.121.0"
+  },
+  "dependencies": {
+    "postal-mime": "^3.0.0",
+    "preact": "^10.29.8"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/matijarma/KompMajstor.eu.git"
+  },
+  "homepage": "https://kompmajstor.eu"
+}

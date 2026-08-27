@@ -1,0 +1,16 @@
+# Local/editor/OS artifacts. Deliberately explicit — a blanket `.*` would keep
+# .assetsignore out of git, and Workers Builds needs it to avoid serving source.
+.wrangler/
+.dev.vars
+.dev.vars.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+portal/dist/
+.portal-test/
+test-results/
+playwright-report/
+docs/screenshots/*.png

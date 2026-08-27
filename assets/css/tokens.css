@@ -1,0 +1,287 @@
+/* KompMajstor design tokens. Public mirror uses system fonts to keep the source lightweight. */
+
+:root {
+  /* ---- Brand colors ---------------------------------------------------- */
+  --km-gold:        #fabc41;
+  --km-gold-deep:   #a77d29;
+  --km-gold-tint:   #f8da9c;
+  --km-gold-tint-2: #f4d087;
+  --km-mint:        #7fd9a0;
+  --km-mint-deep:   #2f8a59;
+  --km-red:         #e35d4c;
+  --km-navy:        #04395e;
+  --km-navy-ink:    #0a1620;
+  --km-slate:       #8491a3;
+  --km-bronze:      #735f3d;
+  --km-cream:       #f9f9f9;
+  --km-paper:       #fbf7ec;
+  --km-paper-2:     #f3eee2;
+  --km-ink:         #0c1116;
+  --km-black:       #000000;
+
+  /* ---- Functional surfaces (light operator) --------------------------- */
+  --km-page-bg:        #f4efe3;
+  --km-card-bg:        #ffffff;
+  --km-card-bg-alt:    var(--km-paper);
+  --km-divider:        #e1d9c4;
+  --km-divider-soft:   rgba(4, 57, 94, 0.08);
+  --km-text-meta:      #6a6256;
+
+  /* ---- Foreground tokens (semantic) ----------------------------------- */
+  --fg-1:           var(--km-navy);
+  --fg-2:           var(--km-ink);
+  --fg-3:           var(--km-text-meta);
+  --fg-on-gold:     var(--km-navy);
+  --fg-on-navy:     var(--km-cream);
+  --fg-link:        var(--km-navy);
+  --fg-link-hover:  var(--km-gold-deep);
+  --fg-link-on-dark: var(--km-gold);
+  --fg-link-on-dark-hover: var(--km-gold-tint);
+  --fg-link-on-dark-underline: rgba(250, 188, 65, 0.58);
+  --fg-heading:     var(--km-navy);
+
+  /* ---- Operator chrome ------------------------------------------------- */
+  --op-rule:           rgba(4, 57, 94, 0.12);
+  --op-rule-strong:    rgba(4, 57, 94, 0.20);
+  --op-rule-gold:      rgba(167, 125, 41, 0.30);
+  --op-stat-bar:       var(--km-gold);
+  --op-pill-bg-live:   rgba(47, 138, 89, 0.10);
+  --op-pill-fg-live:   var(--km-mint-deep);
+  --op-pill-bg-warn:   rgba(250, 188, 65, 0.16);
+  --op-pill-fg-warn:   var(--km-gold-deep);
+  --op-pill-bg-ghost:  rgba(4, 57, 94, 0.06);
+  --op-pill-fg-ghost:  var(--km-slate);
+  --op-terminal-bg:    #0a0f14;
+  --op-terminal-fg:    #e8e6df;
+  --op-terminal-meta:  #7d8590;
+
+  /* ---- Type families --------------------------------------------------- */
+  --font-display:   system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body:      system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:      ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  /* ---- Breakpoints (mobile-first; use as `@media (min-width: var(--bp-X))`) */
+  --bp-sm:  480px;   /* large phone */
+  --bp-md:  680px;   /* phablet / small tablet */
+  --bp-lg:  960px;   /* tablet landscape */
+  --bp-xl:  1100px;  /* small desktop */
+  --bp-2xl: 1280px;  /* container max */
+
+  /* ---- Type scale (fluid; mobile base scales up to desktop via clamp) - */
+  --fs-h1:          clamp(34px, 7.2vw, 92px);
+  --fs-h2:          clamp(26px, 5.2vw, 56px);
+  --fs-h3:          clamp(20px, 3.2vw, 28px);
+  --fs-h4:          clamp(17px, 2vw, 20px);
+  --fs-h5:          clamp(16px, 1.8vw, 18px);
+  --fs-h6:          15px;
+  --fs-body:        clamp(15.5px, 1.4vw, 17px);
+  --fs-small:       15px;
+  --fs-button:      13px;
+  --fs-caption:     12px;
+  --fs-mono-eyebrow: 11.5px;
+
+  --lh-h1:          0.98;
+  --lh-h2:          1.04;
+  --lh-h3:          1.2;
+  --lh-body:        1.6;
+
+  --fw-regular:     400;
+  --fw-medium:      500;
+  --fw-bold:        700;
+  --fw-black:       800;
+
+  --tracking-mono:  0.02em;
+  --tracking-eyebrow: 0.14em;
+  --tracking-display: -0.02em;
+
+  /* ---- Spacing scale --------------------------------------------------- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  --sp-9: 96px; --sp-10: 128px;
+
+  /* ---- Radii ----------------------------------------------------------- */
+  --radius-xs:      2px;
+  --radius:         3px;
+  --radius-lg:      8px;
+
+  /* ---- Borders --------------------------------------------------------- */
+  --border-width:   1px;
+  --border-color:   var(--op-rule);
+
+  /* ---- Shadows --------------------------------------------------------- */
+  --shadow-card:    0 6px 18px -8px rgba(10, 22, 32, 0.18), 0 1px 0 rgba(4, 57, 94, 0.04);
+  --shadow-card-lift: 0 14px 36px -16px rgba(10, 22, 32, 0.28);
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --duration:       .15s;
+  --ease:           linear;
+  --transition:     all var(--duration) var(--ease);
+
+  /* ---- Layout ---------------------------------------------------------- */
+  --container:      1280px;
+  --gutter:         clamp(16px, 4vw, 56px);
+
+  /* ---- Diagnostic (/procjena/) ---------------------------------------- */
+  --km-diag-active:    var(--km-gold-deep);
+  --km-diag-done:      var(--km-mint-deep);
+  --km-diag-progress:  var(--km-gold);
+  --km-diag-chrome:    rgba(4, 57, 94, 0.04);
+  --km-diag-line:      rgba(4, 57, 94, 0.14);
+  --km-diag-soft-bg:   #faf6ec;
+  --km-diag-radius:    14px;
+  --km-diag-stage-pad: clamp(28px, 4vw, 64px);
+}
+
+/* Type, gutter, and h1/h2/h3 all use clamp() above — no discrete media-query
+   overrides needed. Only --sp-9 (large vertical rhythm) shrinks on mobile. */
+@media (max-width: 680px) {
+  :root {
+    --sp-9: 64px;
+  }
+}
+
+/* ============================================================================
+   Base reset & semantic defaults — drop into <body>.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 100%; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+html, body {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Lightweight stand-in for the production photography and video library. */
+.code-visual {
+  position: relative;
+  min-height: clamp(180px, 28vw, 340px);
+  display: grid;
+  grid-template-columns: auto minmax(56px, 1fr) auto;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: clamp(24px, 5vw, 54px);
+  overflow: hidden;
+  border: 1px solid rgba(250, 188, 65, 0.35);
+  border-radius: var(--radius-lg);
+  color: var(--km-gold);
+  background:
+    linear-gradient(rgba(250, 188, 65, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(250, 188, 65, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 18% 20%, rgba(250, 188, 65, 0.22), transparent 32%),
+    var(--km-navy-ink);
+  background-size: 28px 28px, 28px 28px, auto, auto;
+  box-shadow: var(--shadow-card);
+}
+
+.code-visual__node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-width: 72px;
+  min-height: 54px;
+  padding: 10px 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: rgba(10, 22, 32, 0.82);
+  font: 700 11px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+}
+
+.code-visual__line {
+  height: 1px;
+  background: linear-gradient(90deg, var(--km-gold), rgba(127, 217, 160, 0.8));
+  box-shadow: 0 0 18px rgba(250, 188, 65, 0.45);
+}
+
+.code-visual code {
+  grid-column: 1 / -1;
+  justify-self: center;
+  color: var(--km-cream);
+  font: 600 clamp(11px, 1.5vw, 14px)/1.5 var(--font-mono);
+}
+
+.panel__media .code-visual,
+.figure__media .code-visual,
+.diagram-callout__media .code-visual,
+.whoami__photo .code-visual {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  border: 0;
+  border-radius: inherit;
+  box-shadow: none;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--fg-1);
+  background-color: var(--km-page-bg);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(250, 188, 65, 0.10), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 30%, rgba(4, 57, 94, 0.04), transparent 70%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+img, svg, video { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-black);
+  color: var(--fg-heading);
+  margin: 0 0 .5em;
+  letter-spacing: var(--tracking-display);
+}
+h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); }
+h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -0.01em; }
+h4 { font-size: var(--fs-h4); line-height: 1.2; }
+h5 { font-size: var(--fs-h5); line-height: 1.2; }
+h6 { font-size: var(--fs-h6); line-height: 1.25; }
+
+p { margin: 0 0 1.2em; }
+strong, b { font-weight: var(--fw-bold); color: var(--fg-1); }
+em, i { font-style: italic; }
+
+a {
+  color: var(--fg-link);
+  text-decoration: none;
+  text-underline-offset: 4px;
+  transition: var(--transition);
+}
+a:hover, a:focus-visible { color: var(--fg-link-hover); }
+a:focus-visible { outline: 2px solid var(--km-gold); outline-offset: 2px; border-radius: 2px; }
+
+::selection { background-color: var(--km-gold); color: var(--km-ink); }
+
+/* ============================================================================
+   Convenience type helpers
+   ========================================================================== */
+
+.km-display    { font-family: var(--font-display); font-weight: var(--fw-bold); }
+.km-body       { font-family: var(--font-body); }
+.km-mono       { font-family: var(--font-mono); letter-spacing: var(--tracking-mono); }
+
+.km-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--km-gold-deep);
+}
+
+.km-eyebrow-slate {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-eyebrow);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--km-text-meta);
+}

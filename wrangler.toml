@@ -1,0 +1,117 @@
+name = "kompmajstor-public-showcase"
+main = "src/worker.ts"
+compatibility_date = "2026-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# This public repository intentionally has no production routes. Copy this
+# file to wrangler.production.toml and provide your own domains and resources.
+
+[assets]
+directory = "."
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = true
+
+[ai]
+binding = "AI"
+
+[[send_email]]
+name = "EMAIL"
+allowed_sender_addresses = ["hello@example.com"]
+
+[[d1_databases]]
+binding = "PORTAL_DB"
+database_name = "kompmajstor-public-demo"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "portal/migrations"
+
+[[r2_buckets]]
+binding = "PORTAL_FILES"
+bucket_name = "kompmajstor-public-demo-files"
+
+[[queues.producers]]
+binding = "PORTAL_EVENTS"
+queue = "kompmajstor-public-demo-events"
+
+[[queues.consumers]]
+queue = "kompmajstor-public-demo-events"
+max_batch_size = 10
+max_batch_timeout = 5
+max_retries = 3
+
+[triggers]
+crons = ["17 * * * *"]
+
+[[ratelimits]]
+name = "RL_CLARIFY"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "RL_SYNTH"
+namespace_id = "1002"
+simple = { limit = 6, period = 60 }
+
+[[ratelimits]]
+name = "RL_SUBMIT"
+namespace_id = "1003"
+simple = { limit = 3, period = 60 }
+
+[[ratelimits]]
+name = "RL_PORTAL_AUTH"
+namespace_id = "1007"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "RL_PORTAL_WRITE"
+namespace_id = "1008"
+simple = { limit = 30, period = 60 }
+
+[vars]
+INQUIRY_TO_EMAIL = "hello@example.com"
+INQUIRY_FROM_EMAIL = "hello@example.com"
+INQUIRY_FROM_NAME = "KompMajstor demo"
+"AZURESMTP-ENDPOINT" = "https://example.communication.azure.com/"
+DIAG_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+DIAG_CLARIFY_MAX_TOKENS = "180"
+DIAG_SYNTHESIS_MAX_TOKENS = "1100"
+DIAG_CLARIFY_MAX_BODY_BYTES = "8192"
+DIAG_SYNTHESIS_MAX_BODY_BYTES = "32768"
+DIAG_SUBMIT_MAX_BODY_BYTES = "65536"
+DIAG_CLARIFY_RATE_MAX = "10"
+DIAG_SYNTHESIS_RATE_MAX = "20"
+DIAG_SUBMIT_RATE_MAX = "8"
+DIAG_CLARIFY_RATE_WINDOW_SEC = "60"
+DIAG_SYNTHESIS_RATE_WINDOW_SEC = "60"
+DIAG_SUBMIT_RATE_WINDOW_SEC = "300"
+TURNSTILE_EXPECTED_ACTION = "procjena_submit"
+DIAG_ALLOWED_ORIGINS = "http://127.0.0.1:8787,http://localhost:8787"
+TURNSTILE_EXPECTED_HOSTNAME = "localhost"
+PORTAL_BASE_URL = "https://portal.example.com"
+PORTAL_FROM_EMAIL = "hello@example.com"
+PORTAL_FROM_NAME = "Moj KompMajstor"
+PORTAL_OPERATOR_NAME = "Demo operator"
+PORTAL_DEMO_MODE = "1"
+PORTAL_AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+ACCESS_TEAM_DOMAIN = "example.cloudflareaccess.com"
+ACCESS_ENFORCE = "1"
+
+# Optional secrets for a real deployment:
+#   wrangler secret put TURNSTILE_SECRET
+#   wrangler secret put AZURESMTP-KEY
+#   wrangler secret put RESEND_API_KEY
+#   wrangler secret put PORTAL_TOKEN_SECRET
+#   wrangler secret put PORTAL_WEBHOOK_SECRET
+#   wrangler secret put ACCESS_AUD
+#   wrangler secret put PORTAL_OPERATOR_EMAILS
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+head_sampling_rate = 1
+persist = true
+
+[observability.traces]
+enabled = false
+persist = true
+head_sampling_rate = 1

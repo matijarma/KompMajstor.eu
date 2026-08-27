@@ -1,0 +1,32 @@
+# 301 redirects from legacy IA to the new structure.
+# Format: <from> <to> <status>
+
+# Services consolidated under Savjetovanje
+/usluge/informaticko-savjetovanje/      /usluge/savjetovanje/   301
+/usluge/informaticko-savjetovanje       /usluge/savjetovanje/   301
+/usluge/llm-savjetovanje-i-nabava/      /usluge/savjetovanje/   301
+/usluge/llm-savjetovanje-i-nabava       /usluge/savjetovanje/   301
+/usluge/chatgpt-savjetovanje/           /usluge/savjetovanje/   301
+/usluge/chatgpt-savjetovanje            /usluge/savjetovanje/   301
+
+# Services consolidated under Održavanje
+/usluge/informaticke-usluge/            /usluge/odrzavanje/     301
+/usluge/informaticke-usluge             /usluge/odrzavanje/     301
+/usluge/mrezne-usluge/                  /usluge/odrzavanje/     301
+/usluge/mrezne-usluge                   /usluge/odrzavanje/     301
+
+# Domains promoted to top-level infra path
+/usluge/hr-domene/                      /domene/                301
+/usluge/hr-domene                       /domene/                301
+
+# Nonprofits moved under verticals
+/usluge/neprofitne-organizacije/        /sektori/neprofitne-organizacije/   301
+/usluge/neprofitne-organizacije         /sektori/neprofitne-organizacije/   301
+
+# Apps externalized to dedicated subdomains
+/app/lozinke/                           https://lozinke.kompmajstor.eu/             301
+/app/lozinke                            https://lozinke.kompmajstor.eu/             301
+/app/refuel-journal/                    https://dnevnikpotrosnje.kompmajstor.eu/    301
+/app/refuel-journal                     https://dnevnikpotrosnje.kompmajstor.eu/    301
+/app/                                   /aplikacije/                                301
+/app                                    /aplikacije/                                301
